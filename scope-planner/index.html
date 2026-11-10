@@ -1,11 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SCOPE Planner</title>
-  </head>
-  <body>
-    <p>To be released soon</p>
-  </body>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="SCOPE: Field-of-View-Aware Path Planning in Unknown Space via Safety-Volume Certification">
+  <meta name="keywords"
+    content="SCOPE, safe navigation, limited field of view, path planning, unknown environments, safety certification, aerial robots, robotics">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Junbin Yuan, Muqing Cao, Yunwoo Lee, Brady Moon, Sebastian Scherer">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://yuanjunbin.github.io/scope-planner/">
+  <meta property="og:title"
+    content="SCOPE: Field-of-View-Aware Path Planning in Unknown Space via Safety-Volume Certification" />
+  <meta property="og:description"
+    content="A planning framework that certifies the full robot safety volume is observed and free before execution, for safe navigation with a limited-field-of-view sensor in unknown 3D space." />
+  <meta property="og:url" content="https://yuanjunbin.github.io/scope-planner/" />
+  <meta property="og:image" content="https://yuanjunbin.github.io/scope-planner/assets/poster.jpg" />
+  <meta name="twitter:title"
+    content="SCOPE: Field-of-View-Aware Path Planning in Unknown Space via Safety-Volume Certification">
+  <meta name="twitter:description"
+    content="A planning framework that certifies the full robot safety volume is observed and free before execution, for safe navigation with a limited-field-of-view sensor in unknown 3D space.">
+  <meta name="twitter:image" content="https://yuanjunbin.github.io/scope-planner/assets/poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>SCOPE: Field-of-View-Aware Path Planning in Unknown Space via Safety-Volume Certification</title>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-208HFWLEJ5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-208HFWLEJ5');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "SCOPE: Field-of-View-Aware Path Planning in Unknown Space via Safety-Volume Certification",
+    "author": [
+      { "@type": "Person", "name": "Junbin Yuan", "url": "https://yuanjunbin.github.io/" },
+      { "@type": "Person", "name": "Muqing Cao", "url": "https://caomuqing.github.io/" },
+      { "@type": "Person", "name": "Yunwoo Lee", "url": "https://yunwoolee94.github.io/" },
+      { "@type": "Person", "name": "Brady Moon", "url": "https://bradymoon.com/" },
+      { "@type": "Person", "name": "Sebastian Scherer", "url": "https://theairlab.org/team/sebastian/" }
+    ],
+    "publisher": { "@type": "Organization", "name": "Carnegie Mellon University Robotics Institute" },
+    "datePublished": "2026",
+    "url": "https://yuanjunbin.github.io/scope-planner/",
+    "sameAs": "https://arxiv.org/abs/2608.04420"
+  }
+  </script>
+
+  <style>
+    .publication-links .link-block .button {
+      height: 2.5em !important;
+      display: inline-flex !important;
+      align-items: center !important;
+    }
+
+    #blocks {
+      width: 100%;
+      height: 60px;
+      margin: 0 auto;
+    }
+
+    #block1 {
+      height: 33.33%;
+      width: 30%;
+      float: left;
+    }
+
+    #block2 {
+      height: 33.33%;
+      width: 40%;
+      float: left;
+    }
+
+    #block3 {
+      height: 33.33%;
+      width: 30%;
+      float: right;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">SCOPE: Field-of-View-Aware Path Planning in Unknown Space via
+              Safety-Volume Certification</h1>
+            <h3 class="is-size-5 has-text-weight-bold" style="color: orange;">
+              Under Review
+            </h3>
+            <br>
+            <div class="is-size-6 publication-authors">
+              <span class="author-block">
+                <a href="https://yuanjunbin.github.io/" target="_blank">Junbin Yuan</a><sup>1&dagger;</sup>,</span>
+              <span class="author-block">
+                <a href="https://caomuqing.github.io/" target="_blank">Muqing Cao</a><sup>1&dagger;</sup>,</span>
+              <span class="author-block">
+                <a href="https://yunwoolee94.github.io/" target="_blank">Yunwoo Lee</a><sup>1</sup>,</span>
+              <span class="author-block">
+                <a href="https://bradymoon.com/" target="_blank">Brady Moon</a><sup>2</sup>,</span>
+              <span class="author-block">
+                <a href="https://theairlab.org/team/sebastian/" target="_blank">Sebastian Scherer</a><sup>1</sup>
+              </span>
+            </div>
+
+            <div class="is-size-6 publication-authors">
+              <span class="author-block"><sup>1</sup>Carnegie Mellon University,</span>
+              <span class="author-block"><sup>2</sup>Brigham Young University</span>
+            </div>
+            <div class="is-size-7" style="margin-top: 0.3em;">
+              <sup>&dagger;</sup> Equal Contribution
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- arXiv link -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2608.04420" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero abstract_fig">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="subtitle has-text-justified" style="margin-bottom: 1.2em;">
+        SCOPE enables safe navigation in unknown 3D space with a limited-field-of-view sensor: before the robot
+        moves, the complete inflated volume of its motion must be observed and certified free. SCOPE pairs
+        optimistic goal-directed guidance with certified execution, turning unknown space along the route into
+        explicit observation tasks.
+      </h2>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <!-- Abstract -->
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Safe navigation with a body-mounted limited-field-of-view sensor requires the complete robot-inflated
+              volume of an intended motion to be observed and verified free before execution. We formulate this
+              requirement as online safety-volume certification in an unknown voxel map and construct a certified
+              graph whose vertices correspond exactly to positions with fully known-free safety volumes. Based on
+              this representation, we propose SCOPE (Safety Certification through Observation Planning and
+              Execution), a planning framework that decouples optimistic goal-directed guidance from certified
+              execution. SCOPE converts the first uncertified point along an optimistic route into an explicit
+              observation obligation, resolves it through target-centric viewpoint search, and recursively clears
+              intermediate obligations when useful viewpoints are not yet certified-reachable. A certified preview
+              mechanism and an observation-aware trajectory optimization backend enable smooth execution. We prove
+              conditional completeness: under ideal monotone sensing and exhaustive finite-domain graph search,
+              SCOPE reaches the goal whenever a finite feasible sequence of certified sensing actions exists within
+              its planning primitives. Across 100 randomized tasks in five unknown 3D environments, SCOPE reaches
+              every goal while maintaining near-zero entry into non-certified inflated space, and an ablation shows
+              that the certified preview mechanism reduces mean mission time by 27%. Finally, we validate the
+              complete system through real-robot demonstrations in four scenarios.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Video ===================== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Video</h2>
+          <div class="publication-video">
+            <video controls playsinline preload="metadata" poster="assets/poster.jpg"
+              style="width: 100%; height: auto; border-radius: 8px;">
+              <source src="assets/scope_video.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BibTeX ===================== -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@article{yuan2026scope,
+  title   = {SCOPE: Field-of-View-Aware Path Planning in Unknown Space via Safety-Volume Certification},
+  author  = {Yuan, Junbin and Cao, Muqing and Lee, Yunwoo and Moon, Brady and Scherer, Sebastian},
+  journal = {arXiv preprint arXiv:2608.04420},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div id="blocks">
+        <div id="block1">
+          <a href="https://theairlab.org/">
+            <img src="static/images/Horizontal@2x.png" alt="AirLab Logo" style="width:60%;">
+          </a>
+        </div>
+        <div id="block2">
+          <center>
+            <a class="button is-text" href="https://www.linkedin.com/company/10629296/admin/feed/posts/"
+              target="_blank">
+              <i class="fab fa-linkedin fa-lg"></i>
+            </a>
+            <a class="button is-text" href="https://bsky.app/profile/airlabcmu.bsky.social" target="_blank">
+              <img src="static/images/Bluesky_Logo.svg" alt="Bluesky" style="height:90%; filter: grayscale(90%);">
+            </a>
+            <a class="button is-text" href="https://www.twitter.com/airlabcmu/" target="_blank">
+              <i class="fab fa-twitter fa-lg"></i>
+            </a>
+            <a class="button is-text" href="https://medium.com/airlabcmu" target="_blank">
+              <i class="fab fa-medium fa-lg"></i>
+            </a>
+            <a class="button is-text" href="https://github.com/castacks" target="_blank">
+              <i class="fab fa-github fa-lg"></i>
+            </a>
+            <br>
+            <br>
+            <p style="font-size: .65rem;">This webpage was adapted from the
+              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project
+                Page Template</a>
+              template, which is licensed under a
+              <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+                Attribution-ShareAlike 4.0 International License</a>.
+              <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
+                <img alt="Creative Commons License" style="border-width:0; height: 0.65rem;"
+                  src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" />
+              </a>
+            </p>
+            <p style="font-size: .65rem;">If you use the <a
+                href="https://github.com/ia-tigris/ia-tigris.github.io">source code</a> of this webpage,
+              please link back to this page in the footer.
+            </p>
+          </center>
+        </div>
+        <div id="block3">
+          <a href="https://www.ri.cmu.edu/">
+            <img src="static/images/riLogo2019.svg" alt="RI Logo" style="float: right;">
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
 </html>
